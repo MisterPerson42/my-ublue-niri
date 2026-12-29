@@ -31,11 +31,11 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
 RUN dnf copr enable -y duxlabs/dms
 
 # Install niri + DMS + whatever else you want
-RUN dnf install -y acpica-tools ddcutil dms edid-decode fuse fuse-libs ghostty \
+RUN dnf install -y acpica-tools ddcutil dms edid-decode fuse-libs ghostty \
                            gnome-boxes gparted gstreamer-plugins-espeak ibus-speech-to-text \
                            java-latest-openjdk kvantum libpng12 libusb mailx matugen \
                            nautilus-python python3-pygit2 qt5ct quickshell \
-                           rpmfusion-free-release rpmfusion-nonfree-release tailscale uxplay \
+                           tailscale uxplay \
                            vulkan-tools xwayland-satellite \
     && dnf clean all
 
