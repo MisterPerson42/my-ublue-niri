@@ -6,17 +6,6 @@ COPY system_files /system_files
 # Base Image
 FROM ghcr.io/ublue-os/silverblue-main:latest
 
-### [IM]MUTABLE /opt
-## Some bootable images, like Fedora, have /opt symlinked to /var/opt, in order to
-## make it mutable/writable for users. However, some packages write files to this directory,
-## thus its contents might be wiped out when bootc deploys an image, making it troublesome for
-## some packages. Eg, google-chrome, docker-desktop.
-##
-## Uncomment the following line if one desires to make /opt immutable and be able to be used
-## by the package manager.
-
-# RUN rm /opt && mkdir /opt
-
 ### MODIFICATIONS
 ## make modifications desired in your image and install packages by modifying the build.sh script
 ## the following RUN directive does all the things required to run "build.sh" as recommended.
@@ -25,13 +14,11 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
-    /ctx/build.sh
-
-# Enable the DMS COPR
-RUN dnf copr enable -y duxlabs/dms
-
+    /ctx/build.sh && \
+    # dnf copr
+    dnf copr enable -y duxlabs/dms && \
 # Install niri + DMS + whatever else you want
-RUN dnf install -y acpica-tools ddcutil dms edid-decode fuse fuse-libs ghostty \
+dnf install -y acpica-tools ddcutil dms edid-decode fuse fuse-libs ghostty \
                            gnome-boxes gparted gstreamer-plugins-espeak ibus-speech-to-text \
                            java-latest-openjdk kvantum libpng12 libusb mailx matugen \
                            nautilus-python python3-pygit2 qt5ct quickshell \
