@@ -4,16 +4,7 @@ COPY build_files /
 COPY system_files /system_files
 
 # Base Image
-FROM ghcr.io/ublue-os/bazzite:stable
-## Other possible base images include:
-# FROM ghcr.io/ublue-os/bazzite:testing
-# FROM ghcr.io/ublue-os/aurora:stable
-# FROM ghcr.io/ublue-os/bluefin-nvidia-open:stable
-# 
-# ... and so on, here are more base images
-# Universal Blue Images: https://github.com/orgs/ublue-os/packages
-# Fedora base image: quay.io/fedora/fedora-bootc:44
-# CentOS base images: quay.io/centos-bootc/centos-bootc:stream10
+FROM ghcr.io/ublue-os/silverblue-main:latest
 
 ### [IM]MUTABLE /opt
 ## Some bootable images, like Fedora, have /opt symlinked to /var/opt, in order to
@@ -35,6 +26,23 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/build.sh
+
+# Enable the DMS COPR
+RUN dnf copr enable -y duxlabs/dms
+
+# Install niri + DMS + whatever else you want
+RUN dnf install -y acpica-tools ddcutil dms edid-decode fuse fuse-libs ghostty \
+                           gnome-boxes gparted gstreamer-plugins-espeak ibus-speech-to-text \
+                           java-latest-openjdk kvantum libpng12 libusb mailx matugen \
+                           nautilus-python python3-pygit2 qt5ct quickshell \
+                           rpmfusion-free-release rpmfusion-nonfree-release tailscale uxplay \
+                           vulkan-tools xwayland-satellite \
+    && dnf clean all
+
+
+
+
+
 
 ### LINTING
 ## Verify final image and contents are correct.
